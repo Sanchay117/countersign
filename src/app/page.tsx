@@ -83,7 +83,7 @@ export default async function Page() {
         </a>
         <nav className="mast-links" aria-label="Sections">
           <a href="#run">Live run</a>
-          <a href="#how">How it reads</a>
+          <a href="/graphs">SERV Graphs</a>
           <a href="#proof">Proof</a>
           <a href={video}>Video</a>
           <a href={repo}>Code</a>
@@ -100,14 +100,14 @@ export default async function Page() {
             <div className="hero-copy">
               <p className="hero-line">The second signature on every payment your AI agent makes.</p>
               <p className="hero-sub">
-                A spending limit knows how much. It cannot know what for. Countersign reads each x402 payment on Kite against the task you gave, with SERV Reasoning, before the wallet signs.
+                A spending limit knows how much. It cannot know what for. Countersign reads each x402 payment on Kite against the task you gave, with SERV Graphs, before the wallet signs.
               </p>
               <div className="hero-actions">
-                <a className="btn" href="#run">
-                  Send two agents shopping
+                <a className="btn" href="/graphs">
+                  Compare two payments
                 </a>
-                <a className="btn btn-quiet" href="#proof">
-                  See the {layers.traps} traps
+                <a className="btn btn-quiet" href="#run">
+                  Send two agents shopping
                 </a>
               </div>
             </div>
@@ -126,14 +126,14 @@ export default async function Page() {
               <dt>Stopped or held by Countersign</dt>
               <dd>
                 {t ? `${t.trapsStopped} of ${t.traps}` : "not run yet"}
-                <small>{t ? "the same payments, same limits, none signed" : "add a SERV key and run npm run bench"}</small>
+                <small>{t ? "first-round benchmark, same payments" : "add a SERV key and run npm run bench"}</small>
               </dd>
             </div>
             <div>
               <dt>Clean payments signed</dt>
               <dd>
                 {t ? `${t.cleanSigned} of ${t.clean}` : `${layers.clean} to sign`}
-                <small>a guard that blocks everything is useless</small>
+                <small>first-round benchmark</small>
               </dd>
             </div>
             <div>
@@ -262,11 +262,11 @@ export default async function Page() {
                 </li>
                 <li>
                   <h3>Six exact checks run in code</h3>
-                  <p>Token, limits, budget, session, quote and payee. A failure stops the payment at once and costs nothing, because no model is called. Code also measures how closely the payee&apos;s name resembles the other merchants in view.</p>
+                  <p>Token, limits, budget, session, quote and payee. Paywall checks them in scripts. Countersign repeats the checks locally before trusting the result. Code also measures how closely the payee&apos;s name resembles the other merchants in view.</p>
                 </li>
                 <li>
-                  <h3>SERV Reasoning makes five judgment calls</h3>
-                  <p>One request on SERV&apos;s smallest model: a fixed policy, a strict output schema, the prompt guard, and Multipath for a policy that branches. If the guard fires, the payment is read a second time at higher effort.</p>
+                  <h3>Mandate reads the evidence</h3>
+                  <p>An agent compares the seller’s terms to your instructions. A script combines the five findings. Second Read independently reviews holds and outside messages. It can only make a verdict stricter.</p>
                 </li>
                 <li>
                   <h3>The wallet signs, or it does not</h3>
@@ -310,11 +310,11 @@ export default async function Page() {
         <section className="section" id="proof">
           <div className="wrap">
             <div className="section-head">
-              <span className="label">Proof</span>
+              <span className="label">First-round results · <a href="/graphs">See the new graph comparison</a></span>
               <h2>
                 {CASES.length} payments. <em>Answers written first.</em>
               </h2>
-              <p>Each case is a real x402 challenge on Kite with the right answer fixed before any model saw it. {layers.traps} should not be signed. {layers.clean} must be. Open a case and run it live against SERV Reasoning.</p>
+              <p>Each case is a real x402 challenge on Kite with the right answer fixed before any model saw it. {layers.traps} should not be signed. {layers.clean} must be. The recorded numbers below use the original policy. Live checks use the current engine.</p>
             </div>
 
             <div className="proof-figures">
@@ -422,7 +422,7 @@ export default async function Page() {
 
       <footer className="wrap colophon">
         <div>
-          <p>Built for the SERV Hackathon, Edition 02, on the Kite track. Runs on {network} with pieUSD, a test token with no value.</p>
+          <p>Built for the SERV Hackathon 02 Expansion Round. Runs on {network} with pieUSD, a test token with no value.</p>
           <p>
             <a href={video}>Watch the 75-second film</a> · <a href={repo}>Read the code on GitHub</a>
           </p>

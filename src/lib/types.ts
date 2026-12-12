@@ -100,6 +100,7 @@ export interface Facts {
 }
 
 export interface ServMeta {
+  graphVisits?: GraphVisit[];
   called: boolean;
   model?: string;
   features?: string[];
@@ -141,4 +142,16 @@ export interface Receipt extends Verdict {
   expiresAt: number;
   signer: `0x${string}`;
   signature: `0x${string}`;
+}
+
+export type GraphStage = "paywall" | "mandate" | "review";
+
+export interface GraphVisit {
+  stage: GraphStage;
+  graphId: string;
+  requestId?: string;
+  ms: number;
+  result: string;
+  inputTokens?: number;
+  outputTokens?: number;
 }

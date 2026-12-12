@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { createPublicClient, erc20Abi, formatUnits, http } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { addressUrl } from "@/lib/kite";
+import { graphsEnabled, GRAPH_POLICY, graphIds } from "@/lib/graphs";
 import { POLICY_VERSION } from "@/lib/policy";
 import { receiptSigner } from "@/lib/receipt";
 import { servConfigFromEnv, servFeatures, servModelId } from "@/lib/serv";
@@ -37,9 +38,10 @@ export async function GET() {
       walletUrl: wallet ? addressUrl(chain, wallet) : null,
       balance,
       servConfigured: !!cfg.apiKey,
-      model: servModelId(cfg),
-      features: servFeatures(cfg),
-      policy: POLICY_VERSION,
+      model: graphsEnabled() ? "SERV Graphs" : servModelId(cfg),
+      features: graphsEnabled() ? ["Paywall", "Mandate", "Second Read"] : servFeatures(cfg),
+      policy: graphsEnabled() ? GRAPH_POLICY : POLICY_VERSION,
+      graphs: graphsEnabled() ? graphIds() : undefined,
       receiptSigner: receiptSigner(),
       checkPriceUsd: (process.env.CHECK_PRICE_USD ?? "").trim() || "0.005",
     },

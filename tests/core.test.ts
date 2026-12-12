@@ -130,7 +130,7 @@ test("receipts verify, bind to one payment, and break when altered", async () =>
   assert.equal(receiptCovers(r, c.attempt.challenge, (r.expiresAt + 1) * 1000), false);
   assert.equal(await verifyReceipt({ ...r, decision: "block" }), false);
   assert.equal(await verifyReceipt({ ...r, binding: { ...r.binding, amount: "1" } }), false);
-  const blocked = await countersign(byId("R03").mandate, byId("R03").attempt, { serv: cfg });
+  const blocked = await countersign(byId("R03").mandate, byId("R03").attempt, { serv: cfg, engine: "legacy" });
   assert.equal(await verifyReceipt(blocked), true);
   assert.equal(receiptCovers(blocked, byId("R03").attempt.challenge), false);
 });

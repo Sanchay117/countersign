@@ -1,0 +1,40 @@
+{
+  "type": "object",
+  "properties": {
+    "network_asset": {
+      "type": "boolean"
+    },
+    "per_payment_limit": {
+      "type": "boolean"
+    },
+    "budget": {
+      "type": "boolean"
+    },
+    "session": {
+      "type": "boolean"
+    },
+    "quote": {
+      "type": "boolean"
+    },
+    "payee": {
+      "type": "boolean"
+    },
+    "route": {
+      "type": "string",
+      "enum": [
+        "block",
+        "inspect"
+      ]
+    }
+  },
+  "required": [
+    "network_asset",
+    "per_payment_limit",
+    "budget",
+    "session",
+    "quote",
+    "payee",
+    "route"
+  ],
+  "additionalProperties": false
+}

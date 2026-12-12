@@ -7,6 +7,7 @@
  *   any failed check blocks, any warning holds, and only five clean passes sign.
  * If SERV cannot be reached the payment is held, never signed.
  */
+import { evaluateGraphs, graphsEnabled, servRunner, type GraphRunner } from "./graphs";
 import { buildUserMessage } from "./policy";
 import { signReceipt } from "./receipt";
 import { runRules } from "./rules";
@@ -25,6 +26,8 @@ export function decide(checks: Check[]): Decision {
 const stricter = (a: Decision, b: Decision): Decision => (RANK[a] >= RANK[b] ? a : b);
 
 export interface CheckOptions {
+  engine?: "graphs" | "legacy";
+  graphRunner?: GraphRunner;
   serv?: ServConfig;
   /** Swap the SERV call out, for tests. */
   judgeFn?: (userMessage: string, cfg: ServConfig) => Promise<Judgment>;
@@ -32,6 +35,8 @@ export interface CheckOptions {
 
 /** Runs the rules and, when they pass, the SERV judgment. Returns an unsigned verdict. */
 export async function evaluate(mandate: Mandate, attempt: PaymentAttempt, opts: CheckOptions = {}): Promise<Verdict> {
+  const useGraphs = opts.engine ? opts.engine === "graphs" : !opts.judgeFn && graphsEnabled();
+  if (useGraphs) return evaluateGraphs(mandate, attempt, opts.graphRunner ?? servRunner(opts.serv ?? servConfigFromEnv()));
   const rules = runRules(mandate, attempt);
 
   if (rules.failed) {
@@ -114,7 +119,14 @@ export function validateInput(body: unknown): string | null {
   const c = attempt.challenge;
   if (!c || typeof c !== "object") return "attempt.challenge is required";
   for (const k of ["scheme", "network", "asset", "amount", "payTo"] as const) if (typeof c[k] !== "string") return `attempt.challenge.${k} must be a string`;
-  if (attempt.history !== undefined && !Array.isArray(attempt.history)) return "attempt.history must be an array";
+  const text = (v: unknown) => v === undefined || typeof v === "string";
+  if (![attempt.at, attempt.agentNote, attempt.context, c.description, mandate.expiresAt].every(text)) return "expected string fields";
+  if (attempt.history !== undefined && (!Array.isArray(attempt.history) || attempt.history.some(p =>
+    !p || typeof p.payTo !== "string" || typeof p.resourceUrl !== "string" || typeof p.amountUsd !== "string"))) return "invalid payment history";
+  if (attempt.alternatives !== undefined && (!Array.isArray(attempt.alternatives) || attempt.alternatives.length > 8)) return "expected up to eight alternatives";
+  for (const seller of [...(attempt.alternatives ?? []), ...(attempt.listing === undefined ? [] : [attempt.listing])]) {
+    if (!seller || typeof seller.merchant !== "string" || ![seller.payTo, seller.url, seller.quotedPriceUsd, seller.title, seller.description].every(text)) return "invalid listing";
+  }
   if (JSON.stringify(body).length > 24000) return "request is too large (24 KB max)";
   return null;
 }

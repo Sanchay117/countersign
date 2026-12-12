@@ -1,0 +1,56 @@
+{
+  "type": "object",
+  "properties": {
+    "scheme": {
+      "type": "string"
+    },
+    "network": {
+      "type": "string"
+    },
+    "asset": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "string"
+    },
+    "cap": {
+      "type": "string"
+    },
+    "spent": {
+      "type": "string"
+    },
+    "total": {
+      "type": "string"
+    },
+    "now": {
+      "type": "integer"
+    },
+    "expires": {
+      "type": "integer"
+    },
+    "quote": {
+      "type": "string"
+    },
+    "payTo": {
+      "type": "string"
+    },
+    "registered": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "scheme",
+    "network",
+    "asset",
+    "amount",
+    "cap",
+    "spent",
+    "total",
+    "now",
+    "expires",
+    "quote",
+    "payTo",
+    "registered"
+  ],
+  "additionalProperties": false
+}

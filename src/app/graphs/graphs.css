@@ -1,0 +1,227 @@
+.graphs-page {
+  max-width: 69rem;
+  padding-bottom: 5rem;
+}
+.graph-nav {
+  display: flex;
+  gap: 1.4rem;
+  font: 0.87rem var(--typed);
+}
+.graph-nav a {
+  text-decoration: none;
+}
+.graph-heading {
+  margin: clamp(1.6rem, 4vw, 3.5rem) 0 1.9rem;
+}
+.graph-heading h1 {
+  font: 500 clamp(2.6rem, 5.1vw, 4.35rem)/1.05 var(--display);
+  margin: 0.55rem 0 1rem;
+  letter-spacing: -0.045em;
+}
+.graph-heading h1 em {
+  color: var(--engrave);
+}
+.graph-heading p {
+  max-width: 45rem;
+  color: var(--ink-soft);
+  font-size: 1.09rem;
+}
+.pair-sheet {
+  background: var(--sheet);
+  border: 1px solid var(--engrave-pale);
+  box-shadow:
+    0 4px var(--paper-deep),
+    0 5px var(--engrave-pale);
+}
+.pair-choices {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+.pair-choices button,
+.pair-switch button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+.pair-choices button {
+  padding: 0.95rem 0.25rem;
+  font: 0.86rem var(--typed);
+  border-bottom: 1px solid var(--rule);
+}
+.pair-choices button + button {
+  border-left: 1px solid var(--rule);
+}
+.pair-choices button:hover,
+.pair-switch button:hover {
+  background: var(--paper);
+}
+.pair-choices button[aria-pressed="true"] {
+  color: var(--sheet);
+  background: var(--engrave);
+}
+.pair-body {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+}
+.pair-input,
+.pair-output {
+  padding: clamp(1.2rem, 3vw, 2.25rem);
+  min-width: 0;
+}
+.pair-input {
+  border-right: 1px dashed var(--engrave-pale);
+  background: repeating-linear-gradient(172deg, transparent 0 7px, #1f5a4506 7px 8px);
+}
+.pair-amount,
+.trace-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+}
+.pair-amount {
+  font: 500 clamp(1.55rem, 3vw, 2.1rem) var(--display);
+  margin: 0.65rem 0 0.15rem;
+}
+.pair-amount strong {
+  font: 1.5rem var(--typed);
+}
+.pair-item,
+.pair-detail,
+.pair-meta,
+.trace-head small {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+.pair-switch {
+  margin: 1.35rem 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.pair-switch button {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  border: 1px solid var(--rule);
+  text-align: left;
+  padding: 0.72rem;
+  font-size: 0.93rem;
+  line-height: 1.28;
+}
+.pair-switch span {
+  font: bold 0.88rem var(--typed);
+}
+.pair-switch button[aria-pressed="true"] {
+  border-color: var(--pen);
+  background: #1c3f9f08;
+  color: var(--pen);
+  box-shadow: inset 0 -2px;
+}
+.pair-input blockquote {
+  margin: 0.3rem 0 1.2rem;
+  font: 1.45rem/1.18 var(--hand);
+  color: var(--pen);
+}
+.pair-detail {
+  margin-top: 0.35rem;
+  overflow-wrap: anywhere;
+}
+.trace-stamp {
+  font: bold 1.05rem var(--typed);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  border: 3px double;
+  padding: 0.25rem 0.62rem;
+  transform: rotate(-4deg);
+}
+.stamp-hold {
+  color: var(--drawer);
+}
+.stamp-sign {
+  color: var(--pen);
+}
+.stamp-block {
+  color: var(--stop);
+}
+.pair-reason {
+  font-size: 1rem;
+  line-height: 1.38;
+}
+.pair-meta {
+  font: 0.82rem/1.5 var(--typed);
+  margin: 0.7rem 0 1.25rem;
+}
+.trace-links {
+  border-top: 1px solid var(--rule);
+  padding: 0.8rem 1.4rem;
+  font: 0.8rem/1.6 var(--typed);
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+.trace-links p {
+  padding: 0.4rem 0;
+}
+.trace-links summary {
+  cursor: pointer;
+}
+.pair-sheet .receipt {
+  margin: 1rem;
+}
+.graph-results {
+  padding-top: 5rem;
+}
+.graph-results .section-head {
+  margin-bottom: 1.7rem;
+}
+.comparison-scroll {
+  overflow-x: auto;
+}
+.graph-results table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 0.9rem var(--typed);
+  text-align: right;
+  white-space: nowrap;
+}
+.graph-results tr {
+  border-bottom: 1px solid var(--rule);
+}
+.graph-results th,
+.graph-results td {
+  padding: 0.8rem;
+}
+.graph-results th:first-child {
+  text-align: left;
+}
+.graph-results tr:nth-child(even) {
+  background: var(--sheet);
+  color: var(--engrave);
+}
+.graph-results .trace-links {
+  padding-left: 0;
+  margin-bottom: 2rem;
+}
+@media (max-width: 780px) {
+  .pair-choices {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .pair-body {
+    display: block;
+  }
+  .pair-input {
+    border-right: none;
+    border-bottom: 1px dashed var(--engrave-pale);
+  }
+  .graph-nav a:last-child {
+    display: none;
+  }
+  .pair-switch button {
+    font-size: 0.86rem;
+    padding: 0.6rem;
+  }
+  .graph-heading h1 {
+    line-height: 1.1;
+  }
+}

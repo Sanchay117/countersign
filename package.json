@@ -9,12 +9,13 @@
     "build": "next build",
     "start": "next start -p 3210",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/*.test.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
     "bench": "tsx --env-file=.env.local scripts/bench.ts",
     "wallets": "tsx scripts/wallets.ts",
     "doctor": "tsx --env-file=.env.local scripts/doctor.ts",
     "pay": "tsx --env-file=.env.local scripts/pay.ts",
-    "smoke": "tsx scripts/smoke.ts"
+    "smoke": "tsx scripts/smoke.ts",
+    "compare": "node --env-file=.env.local --import tsx scripts/compare.ts"
   },
   "dependencies": {
     "@x402/core": "^2.31.0",

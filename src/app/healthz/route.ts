@@ -1,5 +1,6 @@
 /** Free liveness check, as the Kite x402 service convention expects. */
 import { NextResponse } from "next/server";
+import { graphsEnabled, GRAPH_POLICY, graphIds } from "@/lib/graphs";
 import { POLICY_VERSION } from "@/lib/policy";
 import { receiptSigner } from "@/lib/receipt";
 import { servConfigFromEnv, servModelId } from "@/lib/serv";
@@ -18,8 +19,9 @@ export async function GET() {
     asset: chain.assetSymbol,
     price: `$${(process.env.CHECK_PRICE_USD ?? "").trim() || "0.005"}`,
     paid_endpoint: "POST /v1/check",
-    policy: POLICY_VERSION,
+    policy: graphsEnabled() ? GRAPH_POLICY : POLICY_VERSION,
+    graphs: graphsEnabled() ? graphIds() : undefined,
     receipt_signer: receiptSigner(),
-    serv: { configured: !!cfg.apiKey, model: servModelId(cfg) },
+    serv: { configured: !!cfg.apiKey, model: graphsEnabled() ? "SERV Graphs" : servModelId(cfg) },
   });
 }

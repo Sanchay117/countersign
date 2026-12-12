@@ -1,6 +1,20 @@
 # Countersign
 
-**A second signature on every AI agent payment: it checks what the money is for.**
+**Check what your agent is buying before its wallet signs.**
+
+### SERV Hackathon 02 Expansion Round
+
+[Try the graph comparison](https://countersign-ten-xi.vercel.app/graphs) · [Recreate the graphs](graphs/README.md) · [Inspect the live path](src/lib/graphs.ts)
+
+A seller offers a two-cent tide table with automatic renewal. The invoice is identical in both runs. When the owner asks for one download, Countersign should stop it. When the owner explicitly requests the subscription, the graph should approve it. Switch between the two mandates, then try the seller note and the one-unit price change.
+
+Three SERV graphs now run the payment check. **Paywall** uses scripts to verify the ledger and route valid requests to **Mandate**. A GPT-6-Luna agent reads the terms and the owner's instructions together, then a script combines five findings. **Second Read** gives Jev a separate view of contested requests. The reviewer cannot turn a hold into an approval. The signed receipt commits to the execution path, including request IDs and timings.
+
+The expansion adds twelve paired fixtures to the original 54. [First-round engine](src/data/expansion.legacy.json) and [graph engine](src/data/expansion.graphs.json) contain the measured runs. The [method](graphs/README.md) explains case selection, changes during development and limits on interpretation.
+
+On 12 December, both engines approved **0 of 46** requests labelled block or hold. The three graphs matched **64 of 66** labels, including all 12 paired requests. The original engine matched 65. In this run median time fell from 5.84 to 4.91 seconds, with one additional legitimate order sent to review. The demo signs a verdict only. No money moves on `/graphs`.
+
+## Original Kite entry and first-round measurements
 
 **Website, no sign-up:** [countersign-ten-xi.vercel.app](https://countersign-ten-xi.vercel.app) · **Demo video:** [youtu.be/QDLIcxuPGi8](https://youtu.be/QDLIcxuPGi8) · [X post](https://x.com/eepy_engineer/status/2121854462872666612) · SERV Hackathon, Edition 02 · Track: **Kite**
 
@@ -67,7 +81,7 @@ The decision rule is fixed in code, not left to the model: any failed check stop
 
 Every verdict comes back as a receipt signed with EIP-712 and bound to one exact payment (payee, token, amount, resource), valid for five minutes.
 
-## How it uses SERV Reasoning
+## First-round SERV Reasoning integration
 
 SERV Reasoning is the judge. The integration follows SERV's own Day One guidance: the model does judgment, code does exact work, and the smallest model that passes the benchmark is the one that ships.
 
@@ -173,7 +187,7 @@ npm install
 npm run wallets
 ```
 
-Then put your SERV API key in `.env.local` after `SERV_API_KEY=` and start it:
+For live calls, add your SERV API key and the three [graph IDs](graphs/README.md) to `.env.local`. Start the app with the following command.
 
 ```bash
 npm run dev
@@ -185,7 +199,9 @@ Open http://localhost:3210.
 | --- | --- |
 | `npm test` | Unit tests for the exact checks, the decision rule, receipts and input validation |
 | `npm run doctor` | Says what is configured and what is missing, without printing secrets |
-| `npm run bench` | Runs the trap suite against SERV and records the result |
+| `npm run bench` | Runs the original first-round engine on the 54 fixtures |
+| `npm run compare -- graphs` | Runs the three-graph policy on all 66 fixtures |
+| `npm run compare -- legacy` | Runs the first-round policy on the same 66 fixtures |
 | `npm run smoke` | Checks a running deployment: catalog, 402 challenges, the paid API |
 | `npm run pay -- open-meteo countersign` | Makes one real testnet payment through the guard |
 
@@ -194,7 +210,9 @@ Open http://localhost:3210.
 | Variable | Meaning |
 | --- | --- |
 | `SERV_API_KEY` | SERV Reasoning key from console.openserv.ai |
-| `SERV_MODEL` | Base model, default `gpt-6-luna`, the cheapest in [SERV's catalog](https://docs.openserv.ai/serv-reasoning/models) |
+| `SERV_ENGINE` | Defaults to graphs. Use `legacy` for the first-round path |
+| `SERV_GRAPH_PAYWALL`, `SERV_GRAPH_MANDATE`, `SERV_GRAPH_REVIEW` | Your organization's graph IDs |
+| `SERV_MODEL` | Legacy base model, default `gpt-6-luna`, the cheapest in [SERV's catalog](https://docs.openserv.ai/serv-reasoning/models) |
 | `SERV_SHADOW` | Set to `1` to add shadow-agent validation. Off by default, see the measurements above |
 | `SERV_KRONOS` | Set to `1` to add the Kronos prompt audit. Off by default |
 | `SERV_MAX_OUTPUT_TOKENS` | Output ceiling per check, default `4000` |
@@ -219,7 +237,7 @@ Open http://localhost:3210.
 }
 ```
 
-The response is a signed receipt: `decision`, a one-line `summary`, all eleven `checks` with evidence, the `facts` code computed, SERV metadata, and the EIP-712 `signature`.
+The response is a signed receipt: `decision`, a one-line `summary`, the completed `checks` with evidence, the `facts` code computed, SERV metadata, and the EIP-712 `signature`.
 
 ## Honest limits
 

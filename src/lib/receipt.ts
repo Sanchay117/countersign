@@ -6,6 +6,7 @@
 import { keccak256, stringToHex, verifyTypedData } from "viem";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { kiteChainByNetwork } from "./kite";
+import { GRAPH_POLICY } from "./graphs";
 import { POLICY_VERSION } from "./policy";
 import type { Mandate, PaymentAttempt, Receipt, Verdict } from "./types";
 
@@ -44,6 +45,14 @@ export function attemptDigest(mandate: Mandate, attempt: PaymentAttempt): `0x${s
   return keccak256(stringToHex(canonical({ mandate, attempt })));
 }
 
+// Include the actual graph IDs, route, findings and run references in the signed policy field.
+// The typed-data format and verification of first-round receipts stay compatible.
+function signedPolicy(v: Verdict): string {
+  if (!v.serv.graphVisits) return POLICY_VERSION;
+  const trace = canonical({ visits: v.serv.graphVisits, checks: v.checks, summary: v.summary });
+  return GRAPH_POLICY + "/" + keccak256(stringToHex(trace));
+}
+
 let ephemeral: `0x${string}` | null = null;
 function signerKey(): `0x${string}` {
   const k = (process.env.COUNTERSIGN_PRIVATE_KEY ?? "").trim();
@@ -78,7 +87,7 @@ export async function signReceipt(verdict: Verdict, mandate: Mandate, attempt: P
   const base = {
     ...verdict,
     version: "countersign/1" as const,
-    policyVersion: POLICY_VERSION,
+    policyVersion: signedPolicy(verdict),
     attemptDigest: attemptDigest(mandate, attempt),
     binding: {
       chainId: kiteChainByNetwork(c.network)?.chainId ?? 0,
@@ -103,6 +112,7 @@ export async function signReceipt(verdict: Verdict, mandate: Mandate, attempt: P
 /** True when the receipt was signed by `expectedSigner` (or by its own stated signer) and not altered. */
 export async function verifyReceipt(r: Receipt, expectedSigner?: `0x${string}`): Promise<boolean> {
   try {
+    if (r.policyVersion !== signedPolicy(r)) return false;
     return await verifyTypedData({
       address: expectedSigner ?? r.signer,
       domain: receiptDomain(r.binding.chainId),

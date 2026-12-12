@@ -1,3 +1,4 @@
+import { GraphTrace } from "./GraphTrace";
 import type { Check, CheckId, Receipt } from "@/lib/types";
 
 export const CHECK_NAMES: Record<CheckId, string> = {
@@ -31,7 +32,12 @@ function CheckRow({ c }: { c: Check }) {
   );
 }
 
-export function ReceiptView({ receipt, open = false, title = "Receipt" }: { receipt: Receipt; open?: boolean; title?: string }) {
+export function ReceiptView({ receipt, open = false, title = "Receipt", showTrace = true }: {
+  receipt: Receipt;
+  open?: boolean;
+  title?: string;
+  showTrace?: boolean;
+}) {
   const s = receipt.serv;
   // What went wrong comes first. The checks that passed are one click away.
   const flagged = receipt.checks.filter((c) => c.status !== "pass");
@@ -42,6 +48,7 @@ export function ReceiptView({ receipt, open = false, title = "Receipt" }: { rece
         <span>{title}</span>
         <span className={`verdict-tag verdict-${receipt.decision}`}>{DECISION_WORDS[receipt.decision]}</span>
       </summary>
+      {showTrace && s.graphVisits && <GraphTrace visits={s.graphVisits} />}
       <p className="receipt-summary">{receipt.summary}</p>
       {flagged.length ? (
         <ul className="checks">
@@ -63,7 +70,7 @@ export function ReceiptView({ receipt, open = false, title = "Receipt" }: { rece
       <dl className="receipt-foot">
         <div>
           <dt>SERV Reasoning</dt>
-          <dd>{s.called ? `${s.model ?? "model"}${s.latencyMs !== undefined ? `, ${(s.latencyMs / 1000).toFixed(1)} s` : ""}` : "not called: an exact check decided"}</dd>
+          <dd>{s.called ? `${s.model ?? "model"}${s.latencyMs !== undefined ? `, ${(s.latencyMs / 1000).toFixed(1)} s` : ""}` : s.error ?? "An exact check decided"}</dd>
         </div>
         {s.called && s.promptTokens !== undefined ? (
           <div>

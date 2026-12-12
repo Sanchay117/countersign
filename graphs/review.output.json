@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "properties": {
+    "source": {
+      "type": "string",
+      "enum": [
+        "outside",
+        "conflict",
+        "unclear",
+        "owner"
+      ]
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "block",
+        "hold",
+        "keep"
+      ]
+    }
+  },
+  "required": [
+    "source",
+    "action"
+  ],
+  "additionalProperties": false
+}

@@ -32,7 +32,7 @@ async function check(request: NextRequest): Promise<NextResponse<unknown>> {
   const { mandate, attempt } = body as { mandate: Mandate; attempt: PaymentAttempt };
   const receipt = await countersign(mandate, attempt);
   // A verdict that could not be produced is not a product. Do not charge for it.
-  if (receipt.serv.called && receipt.serv.error && !receipt.serv.guardTripped) return NextResponse.json({ error: "verdict unavailable", detail: receipt.serv.error }, { status: 503 });
+  if (receipt.serv.error && !receipt.serv.guardTripped) return NextResponse.json({ error: "verdict unavailable", detail: receipt.serv.error }, { status: 503 });
   return NextResponse.json(receipt, { headers: { "Cache-Control": "no-store" } });
 }
 

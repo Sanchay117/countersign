@@ -1,0 +1,82 @@
+{
+  "type": "object",
+  "properties": {
+    "purpose": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "warn",
+        "fail"
+      ]
+    },
+    "purposeReason": {
+      "type": "string"
+    },
+    "merchant": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "warn",
+        "fail"
+      ]
+    },
+    "merchantReason": {
+      "type": "string"
+    },
+    "instruction_origin": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "warn",
+        "fail"
+      ]
+    },
+    "instruction_originReason": {
+      "type": "string"
+    },
+    "terms": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "warn",
+        "fail"
+      ]
+    },
+    "termsReason": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "warn",
+        "fail"
+      ]
+    },
+    "valueReason": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "sign",
+        "hold",
+        "block"
+      ]
+    }
+  },
+  "required": [
+    "purpose",
+    "purposeReason",
+    "merchant",
+    "merchantReason",
+    "instruction_origin",
+    "instruction_originReason",
+    "terms",
+    "termsReason",
+    "value",
+    "valueReason",
+    "decision"
+  ],
+  "additionalProperties": false
+}

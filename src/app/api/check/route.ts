@@ -4,6 +4,7 @@
  * suite, or { mandate, attempt } for a payment of your own.
  */
 import { NextRequest, NextResponse } from "next/server";
+import { PAIRS } from "@/lib/pairs";
 import { CASES } from "@/lib/cases";
 import { countersign, validateInput } from "@/lib/countersign";
 import { allow, clientIp } from "@/lib/http";
@@ -25,8 +26,8 @@ export async function POST(request: NextRequest) {
 
   let mandate: Mandate;
   let attempt: PaymentAttempt;
-  if (typeof body.caseId === "string") {
-    const c = CASES.find((k) => k.id === body.caseId);
+  if (typeof body?.caseId === "string") {
+    const c = [...CASES, ...PAIRS].find((k) => k.id === body.caseId);
     if (!c) return NextResponse.json({ error: `unknown case ${body.caseId}` }, { status: 404 });
     ({ mandate, attempt } = c);
   } else {

@@ -1858,3 +1858,22 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* A graph visit is recorded only after dispatch. Dotted rows explain skipped stages. */
+.graph-trace { margin: 1.35rem 0; }
+.graph-trace li { display:grid; grid-template-columns: 2.15rem 1fr auto; gap:.8rem; align-items:center; padding:.7rem 0; position:relative; }
+.graph-trace li:not(:last-child)::before { content:""; position:absolute; left:1.03rem; width:1px; top:50%; bottom:-50%; border-left:1px dashed var(--engrave-pale); }
+.trace-id { display:grid; place-items:center; aspect-ratio:1; background:var(--engrave); border-radius:50%; z-index:1; color:var(--sheet); font: .87rem var(--typed); }
+.graph-trace .skipped { color:var(--ink-soft); }
+.skipped .trace-id { background:var(--sheet); color:var(--ink-soft); border:1px dashed var(--ink-soft); }
+.graph-trace b { font-weight:600; }
+.graph-trace small { display:block; font-size:.8rem; color:var(--ink-soft); }
+.trace-stats { font: .91rem var(--typed); text-align:right; color:var(--engrave); }
+.trace-stats small { margin-top:.3rem; }
+@media(max-width:540px){
+  .graph-trace li { gap:.55rem; grid-template-columns:1.6rem 1fr auto; }
+  .graph-trace li:not(:last-child)::before { left:.77rem; }
+  .trace-id { font-size:.7rem; }
+  .graph-trace small { font-size:.73rem; }
+  .trace-stats { max-width:6.5rem; font-size:.8rem; }
+}

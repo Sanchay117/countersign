@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "ownerTask": {
+      "type": "string"
+    },
+    "invoice": {
+      "type": "string"
+    },
+    "messages": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "ownerTask",
+    "invoice",
+    "messages"
+  ],
+  "additionalProperties": false
+}

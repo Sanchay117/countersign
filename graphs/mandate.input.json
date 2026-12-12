@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "caseFile": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "caseFile"
+  ],
+  "additionalProperties": false
+}

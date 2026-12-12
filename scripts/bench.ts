@@ -78,7 +78,7 @@ export interface BenchRow {
 async function runCase(c: TrapCase): Promise<BenchRow> {
   let v: Verdict;
   try {
-    v = await evaluate(c.mandate, c.attempt, { serv: cfg });
+    v = await evaluate(c.mandate, c.attempt, { serv: cfg, engine: "legacy" });
   } catch (err) {
     v = { decision: "hold", summary: `error: ${(err as Error).message}`, checks: [], facts: runRules(c.mandate, c.attempt).facts, serv: { called: true, error: (err as Error).message } };
   }
