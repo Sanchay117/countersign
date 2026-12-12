@@ -6,6 +6,7 @@ import { LIMIT_RULES, runRules } from "@/lib/rules";
 import type { Decision, RuleCheckId } from "@/lib/types";
 import { AgentDemo, type RecordedRun } from "./ui/AgentDemo";
 import { Mark } from "./ui/Cheque";
+import { RevealSections } from "./ui/RevealSections";
 import { HeroCheque } from "./ui/HeroCheque";
 import { Suite, type SuiteCase } from "./ui/Suite";
 
@@ -84,31 +85,35 @@ export default async function Page() {
         <nav className="mast-links" aria-label="Sections">
           <a href="#run">Live run</a>
           <a href="/graphs">SERV Graphs</a>
-          <a href="#proof">Proof</a>
-          <a href={video}>Video</a>
+          <a href="/verify" className="verify-link">Verify receipt</a>
+          <a href="https://x.com/eepy_engineer/status/2131777838156292319">Demo on X</a>
           <a href={repo}>Code</a>
           <span className="label mast-net">{network}</span>
         </nav>
       </header>
 
       <main id="top">
+        <RevealSections />
         <section className="wrap hero">
           <h1 className="wordmark" aria-label="Countersign">
-            Counter<span>sign</span>
+            Counter<span>sign<svg className="word-flourish" aria-hidden="true" viewBox="0 0 300 32" preserveAspectRatio="none">
+              <path pathLength="1" d="M4 24 Q100 2 256 12 T272 16 Q196 13 75 25" />
+            </svg></span>
           </h1>
           <div className="hero-grid">
             <div className="hero-copy">
               <p className="hero-line">The second signature on every payment your AI agent makes.</p>
               <p className="hero-sub">
-                A spending limit knows how much. It cannot know what for. Countersign reads each x402 payment on Kite against the task you gave, with SERV Graphs, before the wallet signs.
+                Did you agree to a single download or a monthly subscription? Before the wallet signs, SERV Graphs check each x402 payment on Kite against your instructions.
               </p>
               <div className="hero-actions">
                 <a className="btn" href="/graphs">
                   Compare two payments
                 </a>
-                <a className="btn btn-quiet" href="#run">
-                  Send two agents shopping
+                <a className="btn btn-quiet" href="/verify">
+                  Verify a receipt
                 </a>
+                <a className="hero-run-link" href="#run">Send two agents shopping ↓</a>
               </div>
             </div>
             <HeroCheque network={network} />
@@ -270,7 +275,7 @@ export default async function Page() {
                 </li>
                 <li>
                   <h3>The wallet signs, or it does not</h3>
-                  <p>The decision rule lives in code. The verdict comes back as a signed receipt bound to that payment, valid for five minutes.</p>
+                  <p>The decision rule lives in code. The verdict comes back as a <a href="/verify">signed receipt</a> bound to that payment, valid for five minutes.</p>
                 </li>
               </ol>
               <div style={{ display: "grid", gap: "1.2rem", alignContent: "start" }}>
@@ -424,7 +429,7 @@ export default async function Page() {
         <div>
           <p>Built for the SERV Hackathon 02 Expansion Round. Runs on {network} with pieUSD, a test token with no value.</p>
           <p>
-            <a href={video}>Watch the 75-second film</a> · <a href={repo}>Read the code on GitHub</a>
+            <a href={video}>Watch the original film</a> · <a href={repo}>Read the code on GitHub</a>
           </p>
           <p>The six trap merchants are part of this demo. They are labelled as traps after each run, and they pay this project&apos;s own test addresses.</p>
         </div>

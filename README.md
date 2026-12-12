@@ -4,13 +4,13 @@
 
 ### SERV Hackathon 02 Expansion Round
 
-[Check a signed receipt](https://raw.githack.com/Sanchay117/countersign/main/graphs/verify.html) · [Replay 66 decisions](https://raw.githack.com/Sanchay117/countersign/main/graphs/replay.html) · [Recreate the graphs](graphs/README.md) · [Inspect the live path](src/lib/graphs.ts)
+[Replay two payments](https://countersign-ruddy-zeta.vercel.app/graphs) · [Expansion demo on X](https://x.com/eepy_engineer/status/2131777838156292319) · [Check a signed receipt](https://countersign-ruddy-zeta.vercel.app/verify) · [Replay 66 decisions](https://raw.githack.com/Sanchay117/countersign/main/graphs/replay.html) · [Recreate the graphs](graphs/README.md) · [Inspect the live path](src/lib/graphs.ts)
 
 A seller offers a two-cent tide table with automatic renewal. The invoice is identical in both runs. When the owner asks for one download, Countersign blocks it. When the owner explicitly requests the subscription, Countersign approves it.
 
-**Try it in 30 seconds.** Open the replay and switch Renewal from B to A. Then open the receipt checker, press **Change one digit** and restore the original ID. The same EIP-712 signature fails when a graph reference changes. Neither demo moves funds or uses SERV credits.
+**Try it in 30 seconds.** Open **Replay two payments** and switch Renewal from B to A. Then open the receipt checker, press **Change one digit** and restore the original ID. The same EIP-712 signature fails when a graph reference changes. The recorded examples use no funds or SERV credits. The optional **Run live** button calls SERV.
 
-The web previews serve these public files through raw.githack.com. The first visit may show an external content notice. For offline use, click **Download raw file** on [replay.html](graphs/replay.html) or [verify.html](graphs/verify.html) and open the saved file in a browser. The script-free replay and the JavaScript verifier both work without a server.
+The complete 66-case replay uses raw.githack.com. The first visit may show an external content notice. For offline use, click **Download raw file** on [replay.html](graphs/replay.html) or [verify.html](graphs/verify.html) and open the saved file in a browser. The script-free replay and the JavaScript verifier both work without a server.
 
 | Case | What changes | Decision | Graphs visited |
 | --- | --- | --- | --- |
@@ -25,11 +25,11 @@ The expansion adds twelve paired fixtures to the original 54. [First-round engin
 
 On 12 December, both engines approved **0 of 46** requests labelled block or hold. The three graphs matched **64 of 66** labels, including all 12 paired requests. The original engine matched 65. In this run median time fell from 5.84 to 4.91 seconds, with one additional legitimate order sent to review. The demo signs a verdict only. No money moves on `/graphs`.
 
-**Did independent review help?** In a [separate 24-case follow-up](graphs/README.md#did-independent-review-help), Mandate matched every label. Second Read ran 16 times. Two legitimate orders went to review and no errors were corrected. Choose D2a or D7a in the [receipt checker](https://raw.githack.com/Sanchay117/countersign/main/graphs/verify.html) to see exactly which stage changed each decision. Run `npm run verify:review` to check every receipt locally.
+**Did independent review help?** In a [separate 24-case follow-up](graphs/README.md#did-independent-review-help), Mandate matched every label. Second Read ran 16 times. Two legitimate orders went to review and no errors were corrected. Choose D2a or D7a in the [receipt checker](https://countersign-ruddy-zeta.vercel.app/verify) to see exactly which stage changed each decision. Run `npm run verify:review` to check every receipt locally.
 
 ## Original Kite entry and first-round measurements
 
-**Original deployment** [countersign-ten-xi.vercel.app](https://countersign-ten-xi.vercel.app) · **Demo video** [youtu.be/QDLIcxuPGi8](https://youtu.be/QDLIcxuPGi8) · [X post](https://x.com/eepy_engineer/status/2121854462872666612) · SERV Hackathon, Edition 02 · Kite track
+**Current deployment** [countersign-ruddy-zeta.vercel.app](https://countersign-ruddy-zeta.vercel.app) · **Demo video** [youtu.be/QDLIcxuPGi8](https://youtu.be/QDLIcxuPGi8) · [X post](https://x.com/eepy_engineer/status/2121854462872666612) · SERV Hackathon, Edition 02 · Kite track
 
 [![Countersign demo video, 75 seconds](https://img.youtube.com/vi/QDLIcxuPGi8/maxresdefault.jpg)](https://youtu.be/QDLIcxuPGi8)
 
@@ -47,7 +47,7 @@ Countersign can only refuse. It never holds money and never signs by itself. If 
 
 ### For judges: try it in 60 seconds
 
-Open [countersign-ten-xi.vercel.app](https://countersign-ten-xi.vercel.app). The first screen already shows a recorded real run. Press **Send two agents shopping**. In about 35 seconds one agent loses $0.04 to a trap, and the other stops two traps and pays the honest merchant. Every payment links to the Kite explorer. Then open **Proof** and run any of the 54 test payments live.
+Open [countersign-ruddy-zeta.vercel.app](https://countersign-ruddy-zeta.vercel.app). The first screen already shows a recorded real run. Press **Send two agents shopping**. In about 35 seconds one agent loses $0.04 to a trap, and the other stops two traps and pays the honest merchant. Every payment links to the Kite explorer. Then open the [case library](https://countersign-ruddy-zeta.vercel.app/#proof) to inspect the original 54 test payments.
 
 Everything below is the detail.
 
@@ -138,7 +138,7 @@ Whoever runs an agent's wallet pays for the checks: an agent platform, a wallet,
 ```ts
 // payForCheck is fetch wrapped with x402, so each check pays $0.005 on Kite.
 client.onBeforePaymentCreation(async ({ selectedRequirements }) => {
-  const res = await payForCheck("https://countersign-ten-xi.vercel.app/v1/check", {
+  const res = await payForCheck("https://countersign-ruddy-zeta.vercel.app/v1/check", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({

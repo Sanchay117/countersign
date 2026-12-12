@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type PointerEvent } from "react";
 import { Cheque, type ChequeState } from "./Cheque";
 
 interface Scene {
@@ -59,32 +59,80 @@ export function HeroCheque({ network }: { network: string }) {
   // The first cheque is rendered with its verdict already on it, so the page reads before any script runs.
   const [state, setState] = useState<ChequeState>(SCENES[0].verdict);
   const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (paused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const scene = SCENES[index];
-    let timer: ReturnType<typeof setTimeout>;
-    if (state === "idle") timer = setTimeout(() => setState("checking"), PRESENT_MS);
-    else if (state === "checking") timer = setTimeout(() => setState(scene.verdict), CHECK_MS);
-    else
-      timer = setTimeout(() => {
-        setIndex((i) => (i + 1) % SCENES.length);
-        setState("idle");
-      }, HOLD_MS);
-    return () => clearTimeout(timer);
-  }, [index, state, paused]);
-
+  const [reduced, setReduced] = useState(false);
   const scene = SCENES[index];
   const settled = state !== "idle" && state !== "checking";
 
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    if (reduced || paused) return;
+    const timer = setTimeout(() => {
+      if (state === "idle") setState("checking");
+      else if (state === "checking") setState(scene.verdict);
+      else {
+        setIndex((i) => (i + 1) % SCENES.length);
+        setState("idle");
+      }
+    }, state === "idle" ? PRESENT_MS : state === "checking" ? CHECK_MS : HOLD_MS);
+    return () => clearTimeout(timer);
+  }, [scene, state, paused, reduced]);
+
+  function select(i: number) {
+    setIndex(i);
+    setPaused(true);
+    setState(SCENES[i].verdict);
+  }
+
+  function tilt(e: PointerEvent<HTMLDivElement>) {
+    if (e.pointerType !== "mouse" || reduced) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - box.left) / box.width - 0.5;
+    const y = (e.clientY - box.top) / box.height - 0.5;
+    e.currentTarget.style.setProperty("--tilt-x", -y * 6 + "deg");
+    e.currentTarget.style.setProperty("--tilt-y", x * 7 + "deg");
+    e.currentTarget.style.setProperty("--light", (x + 0.5) * 100 + "%");
+  }
+
+  const shown = reduced ? scene.verdict : state;
   return (
-    <div className="hero-stage" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="hero-book">
-        <Cheque key={scene.serial} size="hero" serial={scene.serial} network={network} payee={scene.payee} amount={scene.amount} listed={scene.listed} memo={scene.memo} mandate={MANDATE} state={state} />
+    <div className="hero-stage">
+      <div className="cheque-perspective" onPointerMove={tilt} onPointerLeave={(e) => {
+        for (const key of ["--tilt-x", "--tilt-y", "--light"]) e.currentTarget.style.removeProperty(key);
+      }}>
+        <div className="hero-book">
+          <div key={scene.serial} className="turn-page">
+            <Cheque size="hero" serial={scene.serial} network={network} payee={scene.payee}
+              amount={scene.amount} listed={scene.listed} memo={scene.memo} mandate={MANDATE} state={shown} />
+          </div>
+        </div>
       </div>
-      <p className="hero-caption" data-state={settled ? state : "idle"} aria-live="polite">
-        {settled ? (
+      <div className="cheque-controls" role="group" aria-label="Payment examples">
+        <span className="label">Cheque {index + 1} of {SCENES.length}</span>
+        <div className="cheque-tabs">
+          {SCENES.map((s,i) => (
+            <button key={s.serial} type="button" aria-label={"Show " + s.payee}
+              aria-pressed={i === index} onClick={() => select(i)}>
+              <span />
+            </button>
+          ))}
+        </div>
+        <button type="button" className="cheque-play" onClick={() => setPaused(!paused)}
+          aria-label={paused ? "Play examples" : "Pause examples"}>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+            <path d={paused ? "M2 1L11 6L2 11Z" : "M2 1H5V11H2ZM7 1H10V11H7Z"} />
+          </svg>
+          {paused ? "Play" : "Pause"}
+        </button>
+      </div>
+      <p key={scene.serial + shown} className="hero-caption" data-state={shown} aria-live={paused || reduced ? "polite" : "off"}>
+        {settled || reduced ? (
           <>
             <b>{scene.word}</b>
             <span>{scene.line}</span>
@@ -92,7 +140,7 @@ export function HeroCheque({ network }: { network: string }) {
         ) : (
           <>
             <b>{state === "checking" ? "Being read" : "Presented"}</b>
-            <span>{state === "checking" ? "Six exact checks in code, then five judgment calls by SERV Reasoning." : `The agent wants to pay ${scene.payee} ${scene.amount}.`}</span>
+            <span>{state === "checking" ? "Checking the quote, the payee and the owner’s instructions." : `The agent wants to pay ${scene.payee} ${scene.amount}.`}</span>
           </>
         )}
       </p>

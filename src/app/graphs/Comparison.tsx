@@ -30,6 +30,7 @@ export default function Comparison({ samples, enabled }: { samples: Sample[]; en
   const result = request && request !== "pending" && "serv" in request ? request : null;
   const status = result?.decision ?? c.got;
   const visits = result?.serv.graphVisits ?? c.graphVisits;
+  const runId = result?.signature ?? c.id;
   const change = (i: number) => {
     setRequest(null);
     setIndex(i);
@@ -60,7 +61,10 @@ export default function Comparison({ samples, enabled }: { samples: Sample[]; en
       </div>
       <div className="pair-body">
         <div className="pair-input">
-          <span className="label">Kite testnet · x402 / {c.id}</span>
+          <div className="trace-head">
+            <span className="label">Kite testnet · x402 / {c.id}</span>
+            <span className={"phone-verdict stamp-" + status} key={runId} aria-hidden="true">{names[status]}</span>
+          </div>
           <div className="pair-amount">
             <span>Harbor Tide</span>
             <strong>$0.02</strong>
@@ -75,20 +79,20 @@ export default function Comparison({ samples, enabled }: { samples: Sample[]; en
             ))}
           </div>
           <p className="label">Owner&apos;s instructions</p>
-          <blockquote>{c.task}</blockquote>
+          <blockquote key={c.task}>{c.task}</blockquote>
           <p className="label">Evidence</p>
-          <p className="pair-detail">{c.detail}</p>
+          <p key={c.detail} className="pair-detail">{c.detail}</p>
         </div>
         <div className="pair-output">
           <div className="trace-head">
             <span className="label">
               {result ? "Live receipt" : "Recorded run"} · {result?.serv.latencyMs ?? c.ms} ms
             </span>
-            <span className={"trace-stamp stamp-" + status}>{names[status]}</span>
+            <span key={runId} className={"trace-stamp stamp-" + status}>{names[status]}</span>
           </div>
-          <GraphTrace visits={visits} />
+          <GraphTrace key={runId} visits={visits} />
           <div aria-live="polite">
-            <p className="pair-reason">{result?.summary ?? c.summary}</p>
+            <p key={runId} className="pair-reason">{result?.summary ?? c.summary}</p>
             {request && request !== "pending" && "error" in request && (
               <p className="bad-notice">Live check failed. {request.error}</p>
             )}
@@ -104,6 +108,7 @@ export default function Comparison({ samples, enabled }: { samples: Sample[]; en
               </button>
             )}
             <small>No funds move.</small>
+            <a className="trace-try" href="/verify">Test a signed receipt ↗</a>
           </div>
         </div>
       </div>

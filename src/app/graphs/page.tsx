@@ -66,6 +66,7 @@ export default function Graphs() {
           <Mark size={26} /> Countersign
         </Link>
         <nav className="graph-nav">
+          <Link href="/verify">Verify receipt</Link>
           <a href="#results">Benchmark</a>
           <Link href="/#proof">Case library</Link>
         </nav>
@@ -148,8 +149,8 @@ export default function Graphs() {
                 </p>
               ))}
           </details>
-          <Link className="btn btn-quiet" href="/">
-            Explore Countersign
+          <Link className="btn btn-quiet" href="/verify">
+            Test a signed receipt
           </Link>
         </section>
       </main>

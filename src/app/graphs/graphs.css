@@ -203,7 +203,17 @@
   padding-left: 0;
   margin-bottom: 2rem;
 }
+.phone-verdict { display: none; }
 @media (max-width: 780px) {
+  .trace-stamp { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .phone-verdict {
+    display: inline-block;
+    border: 3px double;
+    text-transform: uppercase;
+    transform: rotate(-4deg);
+    font: bold .82rem var(--typed);
+    padding: .2rem .42rem;
+  }
   .pair-choices {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -224,4 +234,34 @@
   .graph-heading h1 {
     line-height: 1.1;
   }
+}
+
+.trace-try {
+  color: var(--engrave);
+  font: 0.86rem var(--typed);
+}
+.pair-output .trace-head { flex-wrap: wrap; }
+@media (max-width: 540px) {
+  .graph-heading { margin-block: 1rem 1.25rem; }
+  .graph-heading h1 { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+  .graph-heading h1 em { display: block; }
+  .graph-heading p { font-size: 1rem; line-height: 1.4; }
+  .graph-nav { gap: .5rem; }
+  .graph-nav a:nth-child(2) { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .graph-heading h1, .pair-sheet { animation: rise .65s var(--ease-out) backwards; }
+  .pair-sheet { animation-delay: .08s; }
+  .pair-switch button, .pair-choices button {
+    transition: color .18s, background-color .2s, border-color .2s, box-shadow .2s;
+  }
+  .pair-input blockquote { animation: write .52s var(--ease-out) backwards; }
+  .pair-detail, .pair-reason, .trace-links[open] p { animation: ink-rise .44s var(--ease-out) backwards; }
+  .pair-reason { animation-delay: .36s; }
+  .phone-verdict { animation: stamp .42s backwards; }
+  .trace-stamp { animation: stamp .4s .41s backwards; }
+  .pair-output:has(.graph-trace li:nth-child(3).visited) .trace-stamp { animation-delay: .61s; }
+  .pair-output:has(.graph-trace li:nth-child(2).skipped) .trace-stamp { animation-delay: .21s; }
+  .trace-try { transition: transform .2s; }
+  .trace-try:hover { transform: translateX(3px); }
 }
