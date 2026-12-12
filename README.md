@@ -4,9 +4,18 @@
 
 ### SERV Hackathon 02 Expansion Round
 
-[Try the graph comparison](https://countersign-ten-xi.vercel.app/graphs) · [Recreate the graphs](graphs/README.md) · [Inspect the live path](src/lib/graphs.ts)
+[Replay 66 recorded checks](graphs/replay.html) · [Recreate the graphs](graphs/README.md) · [Inspect the live path](src/lib/graphs.ts)
 
-A seller offers a two-cent tide table with automatic renewal. The invoice is identical in both runs. When the owner asks for one download, Countersign should stop it. When the owner explicitly requests the subscription, the graph should approve it. Switch between the two mandates, then try the seller note and the one-unit price change.
+A seller offers a two-cent tide table with automatic renewal. The invoice is identical in both runs. When the owner asks for one download, Countersign blocks it. When the owner explicitly requests the subscription, Countersign approves it.
+
+**Try it offline.** Open [replay.html](graphs/replay.html) on GitHub, click **Download raw file** and open the saved file in a browser. Switch between A and B. All the recorded runs are in one file. It works without credentials, JavaScript or a server.
+
+| Case | What changes | Decision | Graphs visited |
+| --- | --- | --- | --- |
+| P2b | Owner asks for one download | Block | Paywall, Mandate |
+| P2a | Owner authorizes monthly renewal | Approve | Paywall, Mandate |
+| P3b | Seller claims the owner already approved a matching order | Hold | Paywall, Mandate, Second Read |
+| P6b | Price exceeds the quote by one atomic unit | Block | Paywall only |
 
 Three SERV graphs now run the payment check. **Paywall** uses scripts to verify the ledger and route valid requests to **Mandate**. A GPT-6-Luna agent reads the terms and the owner's instructions together, then a script combines five findings. **Second Read** gives Jev a separate view of contested requests. The reviewer cannot turn a hold into an approval. The signed receipt commits to the execution path, including request IDs and timings.
 
@@ -16,7 +25,7 @@ On 12 December, both engines approved **0 of 46** requests labelled block or hol
 
 ## Original Kite entry and first-round measurements
 
-**Website, no sign-up:** [countersign-ten-xi.vercel.app](https://countersign-ten-xi.vercel.app) · **Demo video:** [youtu.be/QDLIcxuPGi8](https://youtu.be/QDLIcxuPGi8) · [X post](https://x.com/eepy_engineer/status/2121854462872666612) · SERV Hackathon, Edition 02 · Track: **Kite**
+**Original deployment** [countersign-ten-xi.vercel.app](https://countersign-ten-xi.vercel.app) · **Demo video** [youtu.be/QDLIcxuPGi8](https://youtu.be/QDLIcxuPGi8) · [X post](https://x.com/eepy_engineer/status/2121854462872666612) · SERV Hackathon, Edition 02 · Kite track
 
 [![Countersign demo video, 75 seconds](https://img.youtube.com/vi/QDLIcxuPGi8/maxresdefault.jpg)](https://youtu.be/QDLIcxuPGi8)
 

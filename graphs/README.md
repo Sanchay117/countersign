@@ -1,6 +1,8 @@
 # Countersign on SERV Graphs
 
-Open [the interactive comparison](https://countersign-ten-xi.vercel.app/graphs). Start with **Renewal** and switch the owner from one download to a monthly subscription. The merchant, invoice and amount are identical. Then try **Seller note** and **Precision**. Each recorded path includes the graph IDs and request references. **Run live** submits the selected fixture to Countersign and returns a signed verdict. No wallet transfer takes place in this view.
+Use **Download raw file** on [replay.html](replay.html) and open it locally. Start with **Renewal** and switch the owner from one download to a monthly subscription. The merchant, invoice and amount are identical. Then try **Seller note** and **Precision**. Each recorded path includes the graph IDs and request references. Expand any of the 66 rows to compare the original and graph verdicts. Run `npm run replay` to regenerate the file from the saved results.
+
+In the [local application](http://localhost:3210/graphs), **Run live** submits the selected fixture to Countersign and returns a signed verdict. No wallet transfer takes place in this view.
 
 ## Three graphs before a signature
 

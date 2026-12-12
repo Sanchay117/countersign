@@ -15,7 +15,8 @@
     "doctor": "tsx --env-file=.env.local scripts/doctor.ts",
     "pay": "tsx --env-file=.env.local scripts/pay.ts",
     "smoke": "tsx scripts/smoke.ts",
-    "compare": "node --env-file=.env.local --import tsx scripts/compare.ts"
+    "compare": "node --env-file=.env.local --import tsx scripts/compare.ts",
+    "replay": "node --import tsx scripts/replay.tsx"
   },
   "dependencies": {
     "@x402/core": "^2.31.0",

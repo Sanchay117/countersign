@@ -1,10 +1,22 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import legacy from "../src/data/expansion.legacy.json";
 import graphs from "../src/data/expansion.graphs.json";
 import { CASES } from "../src/lib/cases";
 import { PAIRS } from "../src/lib/pairs";
 import { GRAPH_POLICY, STAGES } from "../src/lib/graphs";
+
+test("the offline replay includes every case and provider reference without a network dependency", () => {
+  const html = readFileSync(new URL("../graphs/replay.html", import.meta.url), "utf8");
+  assert.doesNotMatch(html, /<(?:script|iframe|object|embed|link|img)\b|\bsrc=|\bhref="(?!#)|@import|url\(/i);
+  assert.equal(html.match(/id="row-/g)?.length, graphs.rows.length);
+  for (const r of graphs.rows) {
+    assert.ok(html.includes('id="row-' + r.id + '"'));
+    for (const v of r.graphVisits) assert.ok(html.includes(v.requestId));
+  }
+  for (const c of PAIRS) assert.ok(html.includes('id="case-' + c.id + '"'));
+});
 
 test("the comparison covers the original and paired cases with no gaps or changed labels", () => {
   for (const report of [legacy, graphs]) {
