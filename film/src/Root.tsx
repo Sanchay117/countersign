@@ -1,3 +1,4 @@
+import { Expansion, DURATION, FPS as EXP_FPS } from "./Expansion.tsx";
 import { Composition, Still } from "remotion";
 import { Film, type FilmProps } from "./Film.tsx";
 import { FPS, makePlan } from "./plan.ts";
@@ -19,6 +20,7 @@ export function Root() {
           return { durationInFrames: plan.total, props: { ...props, plan } };
         }}
       />
+      <Composition id="Expansion" component={Expansion} width={1080} height={1350} fps={EXP_FPS} durationInFrames={DURATION}/>
       <Still id="Thumbnail" component={Thumbnail} width={1920} height={1080} />
     </>
   );

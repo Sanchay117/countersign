@@ -4,7 +4,7 @@ import { runRules } from "./rules";
 import { SERV_BASE_URL, type ServConfig } from "./serv";
 import type { Check, Decision, GraphStage, GraphVisit, Mandate, PaymentAttempt, Verdict } from "./types";
 
-export const GRAPH_POLICY = "countersign-graphs/3";
+export { GRAPH_POLICY } from "./policy";
 export const STAGES = ["paywall", "mandate", "review"] as const;
 export const GRAPH_NAMES = { paywall: "Paywall", mandate: "Mandate", review: "Second Read" };
 export const graphIds = () => ({

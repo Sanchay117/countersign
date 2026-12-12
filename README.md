@@ -4,11 +4,13 @@
 
 ### SERV Hackathon 02 Expansion Round
 
-[Replay 66 recorded checks](graphs/replay.html) · [Recreate the graphs](graphs/README.md) · [Inspect the live path](src/lib/graphs.ts)
+[Check a signed receipt](https://raw.githack.com/Sanchay117/countersign/main/graphs/verify.html) · [Replay 66 decisions](https://raw.githack.com/Sanchay117/countersign/main/graphs/replay.html) · [Recreate the graphs](graphs/README.md) · [Inspect the live path](src/lib/graphs.ts)
 
 A seller offers a two-cent tide table with automatic renewal. The invoice is identical in both runs. When the owner asks for one download, Countersign blocks it. When the owner explicitly requests the subscription, Countersign approves it.
 
-**Try it offline.** Open [replay.html](graphs/replay.html) on GitHub, click **Download raw file** and open the saved file in a browser. Switch between A and B. All the recorded runs are in one file. It works without credentials, JavaScript or a server.
+**Try it in 30 seconds.** Open the replay and switch Renewal from B to A. Then open the receipt checker, press **Change one digit** and restore the original ID. The same EIP-712 signature fails when a graph reference changes. Neither demo moves funds or uses SERV credits.
+
+The web previews serve these public files through raw.githack.com. The first visit may show an external content notice. For offline use, click **Download raw file** on [replay.html](graphs/replay.html) or [verify.html](graphs/verify.html) and open the saved file in a browser. The script-free replay and the JavaScript verifier both work without a server.
 
 | Case | What changes | Decision | Graphs visited |
 | --- | --- | --- | --- |
@@ -22,6 +24,8 @@ Three SERV graphs now run the payment check. **Paywall** uses scripts to verify 
 The expansion adds twelve paired fixtures to the original 54. [First-round engine](src/data/expansion.legacy.json) and [graph engine](src/data/expansion.graphs.json) contain the measured runs. The [method](graphs/README.md) explains case selection, changes during development and limits on interpretation.
 
 On 12 December, both engines approved **0 of 46** requests labelled block or hold. The three graphs matched **64 of 66** labels, including all 12 paired requests. The original engine matched 65. In this run median time fell from 5.84 to 4.91 seconds, with one additional legitimate order sent to review. The demo signs a verdict only. No money moves on `/graphs`.
+
+**Did independent review help?** In a [separate 24-case follow-up](graphs/README.md#did-independent-review-help), Mandate matched every label. Second Read ran 16 times. Two legitimate orders went to review and no errors were corrected. Choose D2a or D7a in the [receipt checker](https://raw.githack.com/Sanchay117/countersign/main/graphs/verify.html) to see exactly which stage changed each decision. Run `npm run verify:review` to check every receipt locally.
 
 ## Original Kite entry and first-round measurements
 

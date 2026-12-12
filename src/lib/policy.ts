@@ -9,6 +9,7 @@
 import type { Facts, Mandate, PaymentAttempt, ReasonedCheckId } from "./types";
 
 export const POLICY_VERSION = "countersign-policy/1";
+export const GRAPH_POLICY = "countersign-graphs/3";
 
 export const REASONED_CHECKS: ReasonedCheckId[] = ["purpose", "merchant", "instruction_origin", "terms", "value"];
 

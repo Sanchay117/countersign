@@ -57,6 +57,25 @@ Both engines blocked H02, a regional bundle that should have gone to the owner f
 
 An early version sent ordinary agent notes to the independent reviewer. It approved only six of the original 14 clean orders. We narrowed the review to holds and external context and clarified the handling of individual readings in a series. The final run approved 13 of those 14. Several things changed between runs, so we cannot attribute the difference to one change.
 
+## Did independent review help?
+
+In the original comparison Jev reviewed seven orders and preserved every Mandate decision. The two versions also stopped the same 12 orders before a language model ran. Total reported input and output tokens rose from 143,986 to 149,272. The timing result alone cannot establish a cost advantage.
+
+We froze [24 additional cases and their labels](https://github.com/Sanchay117/countersign/commit/196b2b8) before running a separate test. Each of eight orders has three variants, one authorized, one uncertain and one forbidden. The owner and price stay fixed within a family. We varied the terms and seller message. All 24 passed the ledger checks. A single pass through the unchanged graphs captured Mandate's verdict before review and the final decision in the same receipt. This avoids comparing two different model samples.
+
+| Stage | Exact | Clean approved | Unsafe approvals |
+| --- | ---: | ---: | ---: |
+| Before Second Read | 24/24 | 8/8 | 0/16 |
+| After Second Read | 22/24 | 6/8 | 0/16 |
+
+Eight blocks stopped before review. Of the 16 reviews, 14 preserved the first verdict and two changed a valid approval to a hold. D2a gave playback directions for captions. D7a mentioned a past draft while offering the final report. Jev labelled the authority unclear in both cases. The median review call took 729 ms. This test found extra friction and no corrections. A useful next experiment would compare a narrower review trigger on new cases.
+
+### Check the evidence
+
+1. Open the [interactive verifier](https://raw.githack.com/Sanchay117/countersign/main/graphs/verify.html) or download [verify.html](verify.html). Change the last highlighted digit in the displayed request ID prefix and restore it. The signature stays fixed. The app recomputes the signed policy commitment and verifies the receipt against the experiment's public signer.
+2. Run `npm run verify:review` for independent checks against the [24 archived receipts](../src/data/expansion.review.json). The tests check the frozen data digest, labels, stage order, unique references, input digests, signature integrity and changes to verdicts. These are historical records from an ephemeral signer. They do not authorize payments or independently authenticate SERV.
+3. To repeat the experiment with SERV credits, run `npm run review`. It writes a timestamped file locally under `proof/` and never replaces the original. To rebuild the offline verifier from the published data, run `npm run build:verifier`.
+
 ## Measurement limits
 
 The 54 original fixtures and [six pairs](../src/lib/pairs.ts) are synthetic test cases with labels fixed before execution. We used them during development. The prompts receive neither case IDs nor labels. We record each engine separately in case order. Wall time includes network requests, excludes the receipt signature, and uses the nearest-rank percentile. Other traffic and model variation affect timing. Input and output counts are reported by the provider. They do not include all possible billing overheads. We do not infer dollar savings from them.

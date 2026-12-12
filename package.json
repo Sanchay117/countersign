@@ -16,7 +16,10 @@
     "pay": "tsx --env-file=.env.local scripts/pay.ts",
     "smoke": "tsx scripts/smoke.ts",
     "compare": "node --env-file=.env.local --import tsx scripts/compare.ts",
-    "replay": "node --import tsx scripts/replay.tsx"
+    "replay": "node --import tsx scripts/replay.tsx",
+    "review": "node --env-file=.env.local --import tsx scripts/review.ts",
+    "verify:review": "node --import tsx --test tests/review.test.ts",
+    "build:verifier": "node --import tsx scripts/build-verifier.ts"
   },
   "dependencies": {
     "@x402/core": "^2.31.0",
@@ -33,6 +36,7 @@
     "@types/node": "^24.3.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "esbuild": "0.28.2",
     "tsx": "^4.20.5",
     "typescript": "^5.9.2"
   }

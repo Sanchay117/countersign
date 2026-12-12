@@ -6,8 +6,7 @@
 import { keccak256, stringToHex, verifyTypedData } from "viem";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { kiteChainByNetwork } from "./kite";
-import { GRAPH_POLICY } from "./graphs";
-import { POLICY_VERSION } from "./policy";
+import { GRAPH_POLICY, POLICY_VERSION } from "./policy";
 import type { Mandate, PaymentAttempt, Receipt, Verdict } from "./types";
 
 /** How long a "sign" verdict stays valid. The payment must be signed inside this window. */
